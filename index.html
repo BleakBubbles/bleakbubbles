@@ -1,210 +1,667 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Max Hua · BleakBubbles</title>
-<meta name="description" content="Max Hua (BleakBubbles), a CS + Finance student at UWaterloo, builds fast, polished software with a bit of personality, like Flooper, Protag and Qwizz.">
-<link rel="canonical" href="https://maxhua.dev/">
-<!-- Structured data: tells search engines who the site is about, and that the
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Max Hua · BleakBubbles</title>
+        <meta
+            name="description"
+            content="Max Hua (BleakBubbles), a CS + Finance student at UWaterloo, builds fast, polished software with a bit of personality, like Flooper, Protag and Qwizz."
+        />
+        <link rel="canonical" href="https://maxhua.dev/" />
+        <!-- Structured data: tells search engines who the site is about, and that the
      GitHub and LinkedIn profiles belong to the same person. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Max Hua",
-  "url": "https://maxhua.dev/",
-  "alternateName": "BleakBubbles",
-  "jobTitle": "Software Developer",
-  "email": "mailto:max.hua@uwaterloo.ca",
-  "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
-  "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Waterloo" },
-  "sameAs": [
-    "https://github.com/BleakBubbles",
-    "https://www.linkedin.com/in/max-hua/"
-  ]
-}
-</script>
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="assets/avatar.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<!-- Hides the page until the intro has its pixelated snapshot (see main.js). -->
-<div id="intro-cover" aria-hidden="true"></div>
-<div id="app">
-  <!-- Flying 3D shapes, drawn behind everything (see shapes.js). -->
-  <canvas id="shapes" aria-hidden="true"></canvas>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Max Hua",
+                "url": "https://maxhua.dev/",
+                "alternateName": "BleakBubbles",
+                "jobTitle": "Software Developer",
+                "email": "mailto:max.hua@uwaterloo.ca",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Toronto",
+                    "addressRegion": "ON",
+                    "addressCountry": "CA"
+                },
+                "affiliation": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "University of Waterloo"
+                },
+                "sameAs": [
+                    "https://github.com/BleakBubbles",
+                    "https://www.linkedin.com/in/max-hua/"
+                ]
+            }
+        </script>
+        <meta name="color-scheme" content="dark" />
+        <link rel="icon" href="assets/avatar.webp" type="image/webp" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <!-- Hides the page until the intro has its pixelated snapshot (see main.js). -->
+        <div id="intro-cover" aria-hidden="true"></div>
+        <div id="app">
+            <!-- Flying 3D shapes, drawn behind everything (see shapes.js). -->
+            <canvas id="shapes" aria-hidden="true"></canvas>
 
-  <nav class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top"><img src="assets/avatar.webp" alt="" width="28" height="28">BleakBubbles</a>
-      <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+            <nav class="nav">
+                <div class="wrap nav-inner">
+                    <a class="brand" href="#top"
+                        ><img
+                            src="assets/avatar.webp"
+                            alt=""
+                            width="28"
+                            height="28"
+                        />BleakBubbles</a
+                    >
+                    <ul>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li>
+                            <a
+                                href="assets/Max-Hua-Resume.pdf"
+                                target="_blank"
+                                rel="noopener"
+                                >Résumé</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </nav>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero" id="top">
-    <div class="wrap">
-    <div class="hero-card hero-grid">
-      <p class="kicker">aka <span class="mono">BleakBubbles</span></p>
-      <img class="avatar" src="assets/avatar.webp" alt="BleakBubbles avatar: a dark hooded figure with three glowing eyes in green, pink and cyan" width="240" height="240">
-      <div class="hero-text">
-      <h1>Hi, I'm Max.</h1>
-      <p class="rotator">I build
-        <span class="words" aria-label="dev tools, music apps, tiny widgets, game mods">
-          <span class="words-track" aria-hidden="true">
-            <span>dev tools.</span><span>music apps.</span><span>tiny widgets.</span><span>game mods.</span><span>dev tools.</span>
-          </span>
-        </span>
-      </p>
-      <p class="lede">As a CS + Finance student at UWaterloo, I aim to build fast, polished software with a bit of personality. When I'm not coding, you can find me on a badminton court or at my desk enjoying a good roguelike run.</p>
-      </div>
-    </div>
-    </div>
-  </header>
+            <!-- ============ HERO ============ -->
+            <header class="hero" id="top">
+                <div class="wrap">
+                    <div class="hero-card hero-grid">
+                        <p class="kicker">
+                            aka <span class="mono">BleakBubbles</span>
+                        </p>
+                        <img
+                            class="avatar"
+                            src="assets/avatar.webp"
+                            alt="BleakBubbles avatar: a dark hooded figure with three glowing eyes in green, pink and cyan"
+                            width="240"
+                            height="240"
+                        />
+                        <div class="hero-text">
+                            <h1>Hi, I'm Max.</h1>
+                            <p class="rotator">
+                                I build
+                                <span
+                                    class="words"
+                                    aria-label="dev tools, music apps, tiny widgets, game mods"
+                                >
+                                    <span
+                                        class="words-track"
+                                        aria-hidden="true"
+                                    >
+                                        <span>dev tools.</span
+                                        ><span>music apps.</span
+                                        ><span>tiny widgets.</span
+                                        ><span>game mods.</span
+                                        ><span>dev tools.</span>
+                                    </span>
+                                </span>
+                            </p>
+                            <p class="lede">
+                                CS + Finance student at UWaterloo. Having
+                                written software at SGGG Fund Services,
+                                Scribenote, and Orion Health, I aim to build
+                                things that are fast, polished, and have a bit
+                                of personality. When I'm not coding, you can
+                                find me on a badminton court or at my desk
+                                enjoying a good roguelike run.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="projects" id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
+            <!-- ============ PROJECTS ============ -->
+            <section class="projects" id="projects">
+                <div class="wrap">
+                    <h2>Projects</h2>
 
-      <article class="project">
-        <div class="p-side">
-          <div class="p-head"><span class="p-logo logo-discograph"><img src="assets/logos/discograph.svg" alt="" width="40" height="40"></span><h3>Discograph</h3></div>
-          <ul class="meta" aria-label="Project details">
-            <li class="m-extra">Live at discograph.app</li>
-          </ul>
+                    <article class="project">
+                        <div class="p-side">
+                            <div class="p-head">
+                                <span class="p-logo logo-discograph"
+                                    ><img
+                                        src="assets/logos/discograph.svg"
+                                        alt=""
+                                        width="40"
+                                        height="40"
+                                /></span>
+                                <h3>Discograph</h3>
+                            </div>
+                            <ul class="meta" aria-label="Project details">
+                                <li class="m-extra">Live at discograph.app</li>
+                            </ul>
+                        </div>
+                        <div class="p-text">
+                            <p>
+                                Discograph builds a map of how you found your
+                                music. Drop in your Spotify listening history
+                                and see every artist at the moment you first
+                                heard them, linked to the ones that led you
+                                there.
+                            </p>
+                            <p class="why">
+                                Play it back as a journey, then share it with a
+                                link.
+                            </p>
+                            <ul class="stack" aria-label="Built with">
+                                <li title="JavaScript">
+                                    <img
+                                        src="assets/tech/javascript.svg"
+                                        alt="JavaScript"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="D3">
+                                    <img
+                                        src="assets/tech/d3.svg"
+                                        alt="D3"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Vite">
+                                    <img
+                                        src="assets/tech/vite.svg"
+                                        alt="Vite"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Cloudflare Workers">
+                                    <img
+                                        src="assets/tech/cloudflareworkers.svg"
+                                        alt="Cloudflare Workers"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                            </ul>
+                            <a class="link" href="https://discograph.app/"
+                                >discograph.app
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                        </div>
+                    </article>
+
+                    <article class="project" data-repo="stock-fish">
+                        <div class="p-side">
+                            <div class="p-head">
+                                <span class="p-logo logo-bullish-sharks"
+                                    ><img
+                                        src="assets/logos/bullish-sharks.png"
+                                        alt=""
+                                        width="56"
+                                        height="56"
+                                /></span>
+                                <h3>Bullish Sharks</h3>
+                            </div>
+                            <ul class="meta" aria-label="Repository details">
+                                <li class="m-updated" hidden></li>
+                                <li class="m-extra">Live at bullsharks.app</li>
+                            </ul>
+                        </div>
+                        <div class="p-text">
+                            <p>
+                                Your investments as moody pixel art sharks. Each
+                                holding swims in your tank, and its face shows
+                                how its price is doing.
+                            </p>
+                            <p class="why">
+                                No account. Your holdings are saved in your
+                                browser.
+                            </p>
+                            <ul class="stack" aria-label="Built with">
+                                <li title="TypeScript">
+                                    <img
+                                        src="assets/tech/typescript.svg"
+                                        alt="TypeScript"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="React">
+                                    <img
+                                        src="assets/tech/react.svg"
+                                        alt="React"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Vite">
+                                    <img
+                                        src="assets/tech/vite.svg"
+                                        alt="Vite"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Cloudflare Workers">
+                                    <img
+                                        src="assets/tech/cloudflareworkers.svg"
+                                        alt="Cloudflare Workers"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                            </ul>
+                            <a class="link" href="https://bullsharks.app/"
+                                >bullsharks.app
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                            <a
+                                class="link"
+                                href="https://github.com/BleakBubbles/stock-fish"
+                                >GitHub
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                        </div>
+                    </article>
+
+                    <article class="project" data-repo="flooper">
+                        <div class="p-side">
+                            <div class="p-head">
+                                <span class="p-logo logo-flooper"
+                                    ><img
+                                        src="assets/logos/flooper.svg"
+                                        alt=""
+                                        width="56"
+                                        height="56"
+                                /></span>
+                                <h3>Flooper</h3>
+                            </div>
+                            <ul class="meta" aria-label="Repository details">
+                                <li class="m-updated" hidden></li>
+                                <li class="m-extra">Live at flooper.app</li>
+                            </ul>
+                        </div>
+                        <div class="p-text">
+                            <p>
+                                A tiny feedback widget for your websites.
+                                Visitors can leave a note, drop a reaction, and
+                                attach part of the page as context. Everything
+                                gets sent to your dashboard at flooper.app.
+                            </p>
+                            <p class="why">
+                                Under 10&nbsp;KB gzipped, with no dependencies.
+                            </p>
+                            <ul class="stack" aria-label="Built with">
+                                <li title="TypeScript">
+                                    <img
+                                        src="assets/tech/typescript.svg"
+                                        alt="TypeScript"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Cloudflare Workers">
+                                    <img
+                                        src="assets/tech/cloudflareworkers.svg"
+                                        alt="Cloudflare Workers"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Hono">
+                                    <img
+                                        src="assets/tech/hono.svg"
+                                        alt="Hono"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="React">
+                                    <img
+                                        src="assets/tech/react.svg"
+                                        alt="React"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Vite">
+                                    <img
+                                        src="assets/tech/vite.svg"
+                                        alt="Vite"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Zod">
+                                    <img
+                                        src="assets/tech/zod.svg"
+                                        alt="Zod"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                            </ul>
+                            <a class="link" href="https://flooper.app/"
+                                >flooper.app
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                            <a
+                                class="link"
+                                href="https://github.com/BleakBubbles/flooper"
+                                >GitHub
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                        </div>
+                    </article>
+
+                    <article class="project" data-repo="Protag">
+                        <div class="p-side">
+                            <div class="p-head">
+                                <span class="p-logo logo-protag"
+                                    ><img
+                                        src="assets/logos/protag.svg"
+                                        alt=""
+                                        width="56"
+                                        height="56"
+                                /></span>
+                                <h3>Protag</h3>
+                            </div>
+                            <ul class="meta" aria-label="Repository details">
+                                <li class="m-updated" hidden></li>
+                                <li class="m-extra">
+                                    Closed testing on Google Play
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="p-text">
+                            <p>
+                                An Android music player built around tags
+                                instead of playlists. Tag your songs, nest tags,
+                                then mix tags, artists and albums into one
+                                shuffle.
+                            </p>
+                            <p class="why">
+                                Plays the files already on your phone. No
+                                account, no ads, no tracking.
+                            </p>
+                            <ul class="stack" aria-label="Built with">
+                                <li title="React Native">
+                                    <img
+                                        src="assets/tech/react.svg"
+                                        alt="React Native"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Expo">
+                                    <img
+                                        src="assets/tech/expo.svg"
+                                        alt="Expo"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Kotlin">
+                                    <img
+                                        src="assets/tech/kotlin.svg"
+                                        alt="Kotlin"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="SQLite">
+                                    <img
+                                        src="assets/tech/sqlite.svg"
+                                        alt="SQLite"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                            </ul>
+                            <a
+                                class="link"
+                                href="https://github.com/BleakBubbles/Protag"
+                                >GitHub
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                        </div>
+                    </article>
+
+                    <article class="project" data-repo="qwizz" data-npm="qwizz">
+                        <div class="p-side">
+                            <div class="p-head">
+                                <span class="p-logo logo-qwizz"
+                                    ><img
+                                        src="assets/logos/qwizz.svg"
+                                        alt=""
+                                        width="36"
+                                        height="36"
+                                /></span>
+                                <h3>Qwizz</h3>
+                            </div>
+                            <ul class="meta" aria-label="Repository details">
+                                <li class="m-updated" hidden></li>
+                                <li class="m-extra">
+                                    <a
+                                        href="https://www.npmjs.com/package/qwizz"
+                                        >On npm</a
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="p-text">
+                            <p>
+                                A dev tool that quizzes you on your own code
+                                changes. Make a commit and a page opens with
+                                questions about the diff. Answer them correctly
+                                and the commit goes through.
+                            </p>
+                            <p class="why">
+                                Built to keep people learning in the era of vibe
+                                coding.
+                            </p>
+                            <ul class="stack" aria-label="Built with">
+                                <li title="TypeScript">
+                                    <img
+                                        src="assets/tech/typescript.svg"
+                                        alt="TypeScript"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Node.js">
+                                    <img
+                                        src="assets/tech/nodedotjs.svg"
+                                        alt="Node.js"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Git">
+                                    <img
+                                        src="assets/tech/git.svg"
+                                        alt="Git"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="React">
+                                    <img
+                                        src="assets/tech/react.svg"
+                                        alt="React"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Vite">
+                                    <img
+                                        src="assets/tech/vite.svg"
+                                        alt="Vite"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                                <li title="Hono">
+                                    <img
+                                        src="assets/tech/hono.svg"
+                                        alt="Hono"
+                                        width="24"
+                                        height="24"
+                                    />
+                                </li>
+                            </ul>
+                            <a
+                                class="link"
+                                href="https://www.npmjs.com/package/qwizz"
+                                >npm
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                            <a
+                                class="link"
+                                href="https://github.com/BleakBubbles/qwizz"
+                                >GitHub
+                                <span class="arr" aria-hidden="true">→</span></a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ============ CONTACT ============ -->
+            <footer class="contact" id="contact">
+                <div class="wrap">
+                    <div class="contact-card">
+                        <h2 class="say">
+                            Say hi<span class="cursor" aria-hidden="true"
+                                >_</span
+                            >
+                        </h2>
+                        <ul class="links">
+                            <li>
+                                <a
+                                    href="https://github.com/BleakBubbles"
+                                    target="_blank"
+                                    rel="noopener"
+                                    ><img
+                                        src="assets/icons/github.svg"
+                                        alt="GitHub:"
+                                        width="18"
+                                        height="18"
+                                    />BleakBubbles</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.linkedin.com/in/max-hua/"
+                                    target="_blank"
+                                    rel="noopener"
+                                    ><img
+                                        src="assets/icons/linkedin.svg"
+                                        alt="LinkedIn:"
+                                        width="16"
+                                        height="16"
+                                    />max-hua</a
+                                >
+                            </li>
+                            <li>
+                                <a href="mailto:max.hua@uwaterloo.ca"
+                                    ><img
+                                        src="assets/icons/mail.svg"
+                                        alt="Email:"
+                                        width="18"
+                                        height="18"
+                                    />max.hua@uwaterloo.ca</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="assets/Max-Hua-Resume.pdf"
+                                    target="_blank"
+                                    rel="noopener"
+                                    ><img
+                                        src="assets/icons/file-text.svg"
+                                        alt=""
+                                        width="18"
+                                        height="18"
+                                    />Résumé</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="fine">© 2026 Max Hua</p>
+                </div>
+            </footer>
         </div>
-        <div class="p-text">
-          <p>A map of how you found your music. Drop in your Spotify listening history and see every artist at the moment you first heard them, linked to the ones that led you there.</p>
-          <p class="why">Play it back as a journey, then share it with a link.</p>
-          <ul class="stack" aria-label="Built with"><li title="JavaScript"><img src="assets/tech/javascript.svg" alt="JavaScript" width="24" height="24"></li><li title="D3"><img src="assets/tech/d3.svg" alt="D3" width="24" height="24"></li><li title="Vite"><img src="assets/tech/vite.svg" alt="Vite" width="24" height="24"></li><li title="Cloudflare Workers"><img src="assets/tech/cloudflareworkers.svg" alt="Cloudflare Workers" width="24" height="24"></li></ul>
-          <a class="link" href="https://discograph.app/">discograph.app <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </article>
 
-      <article class="project" data-repo="stock-fish">
-        <div class="p-side">
-          <div class="p-head"><span class="p-logo logo-bullish-sharks"><img src="assets/logos/bullish-sharks.png" alt="" width="56" height="56"></span><h3>Bullish Sharks</h3></div>
-          <ul class="meta" aria-label="Repository details">
-            <li class="m-updated" hidden></li>
-            <li class="m-extra">Live at bullsharks.app</li>
-          </ul>
-        </div>
-        <div class="p-text">
-          <p>Your investments as moody pixel-art sharks. Each holding swims in your tank, and its face shows how today is going compared with how much it usually moves.</p>
-          <p class="why">No account. Your holdings are saved in your browser.</p>
-          <ul class="stack" aria-label="Built with"><li title="TypeScript"><img src="assets/tech/typescript.svg" alt="TypeScript" width="24" height="24"></li><li title="React"><img src="assets/tech/react.svg" alt="React" width="24" height="24"></li><li title="Vite"><img src="assets/tech/vite.svg" alt="Vite" width="24" height="24"></li><li title="Cloudflare Workers"><img src="assets/tech/cloudflareworkers.svg" alt="Cloudflare Workers" width="24" height="24"></li></ul>
-          <a class="link" href="https://bullsharks.app/">bullsharks.app <span class="arr" aria-hidden="true">→</span></a>
-          <a class="link" href="https://github.com/BleakBubbles/stock-fish">GitHub <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </article>
+        <!-- Outside #app so it stays usable while frozen (z-index above the overlay). -->
+        <button
+            id="freeze"
+            type="button"
+            aria-label="Pixelate the page"
+            title="Pixelate"
+        >
+            <span class="fz-glow" aria-hidden="true"></span>
+            <span class="fz-ring" aria-hidden="true"></span>
+            <span class="fz-face">
+                <!-- Pixel icon: drawn by freeze-icon.js. -->
+                <svg
+                    class="fz-grid"
+                    viewBox="0 0 24 24"
+                    width="34"
+                    height="34"
+                    aria-hidden="true"
+                ></svg>
+            </span>
+        </button>
+        <!-- Hand-drawn wobble for the button's border (see .fz-ring). -->
+        <svg
+            width="0"
+            height="0"
+            style="position: absolute"
+            aria-hidden="true"
+            focusable="false"
+        >
+            <filter id="fz-wobble" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.06"
+                    numOctaves="2"
+                    seed="7"
+                >
+                    <animate
+                        attributeName="seed"
+                        values="7;19;31;43"
+                        dur="0.6s"
+                        calcMode="discrete"
+                        repeatCount="indefinite"
+                    />
+                </feTurbulence>
+                <feDisplacementMap
+                    in="SourceGraphic"
+                    scale="3.5"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                />
+            </filter>
+        </svg>
 
-      <article class="project" data-repo="flooper">
-        <div class="p-side">
-          <div class="p-head"><span class="p-logo logo-flooper"><img src="assets/logos/flooper.svg" alt="" width="56" height="56"></span><h3>Flooper</h3></div>
-          <ul class="meta" aria-label="Repository details">
-            <li class="m-updated" hidden></li>
-            <li class="m-extra">Live at flooper.app</li>
-          </ul>
-        </div>
-        <div class="p-text">
-          <p>A tiny feedback widget for websites. Visitors tap a reaction, leave a short note and point at the exact part of the page they mean. You read it all at flooper.app.</p>
-          <p class="why">Under 10&nbsp;KB gzipped, with no dependencies.</p>
-          <ul class="stack" aria-label="Built with"><li title="TypeScript"><img src="assets/tech/typescript.svg" alt="TypeScript" width="24" height="24"></li><li title="Cloudflare Workers"><img src="assets/tech/cloudflareworkers.svg" alt="Cloudflare Workers" width="24" height="24"></li><li title="Hono"><img src="assets/tech/hono.svg" alt="Hono" width="24" height="24"></li><li title="React"><img src="assets/tech/react.svg" alt="React" width="24" height="24"></li><li title="Vite"><img src="assets/tech/vite.svg" alt="Vite" width="24" height="24"></li><li title="Zod"><img src="assets/tech/zod.svg" alt="Zod" width="24" height="24"></li></ul>
-          <a class="link" href="https://flooper.app/">flooper.app <span class="arr" aria-hidden="true">→</span></a>
-          <a class="link" href="https://github.com/BleakBubbles/flooper">GitHub <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project" data-repo="Protag">
-        <div class="p-side">
-          <div class="p-head"><span class="p-logo logo-protag"><img src="assets/logos/protag.svg" alt="" width="56" height="56"></span><h3>Protag</h3></div>
-          <ul class="meta" aria-label="Repository details">
-            <li class="m-updated" hidden></li>
-            <li class="m-extra">Closed testing on Google Play</li>
-          </ul>
-        </div>
-        <div class="p-text">
-          <p>An Android music player built around tags instead of playlists. Tag your songs, nest tags, then mix tags, artists and albums into one shuffle and weigh how much of each you hear.</p>
-          <p class="why">Plays the files already on your phone. No account, no ads, no tracking.</p>
-          <ul class="stack" aria-label="Built with"><li title="React Native"><img src="assets/tech/react.svg" alt="React Native" width="24" height="24"></li><li title="Expo"><img src="assets/tech/expo.svg" alt="Expo" width="24" height="24"></li><li title="Kotlin"><img src="assets/tech/kotlin.svg" alt="Kotlin" width="24" height="24"></li><li title="SQLite"><img src="assets/tech/sqlite.svg" alt="SQLite" width="24" height="24"></li></ul>
-          <a class="link" href="https://github.com/BleakBubbles/Protag">GitHub <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="project" data-repo="qwizz" data-npm="qwizz">
-        <div class="p-side">
-          <div class="p-head"><span class="p-logo logo-qwizz"><img src="assets/logos/qwizz.svg" alt="" width="36" height="36"></span><h3>Qwizz</h3></div>
-          <ul class="meta" aria-label="Repository details">
-            <li class="m-updated" hidden></li>
-            <li class="m-extra"><a href="https://www.npmjs.com/package/qwizz">On npm</a></li>
-          </ul>
-        </div>
-        <div class="p-text">
-          <p>A dev tool that quizzes you on your own code changes. Make a commit and a page opens with questions about the diff. Answer them correctly and the commit goes through.</p>
-          <p class="why">Built to keep people learning in the era of vibe coding.</p>
-          <ul class="stack" aria-label="Built with"><li title="TypeScript"><img src="assets/tech/typescript.svg" alt="TypeScript" width="24" height="24"></li><li title="Node.js"><img src="assets/tech/nodedotjs.svg" alt="Node.js" width="24" height="24"></li><li title="Git"><img src="assets/tech/git.svg" alt="Git" width="24" height="24"></li><li title="React"><img src="assets/tech/react.svg" alt="React" width="24" height="24"></li><li title="Vite"><img src="assets/tech/vite.svg" alt="Vite" width="24" height="24"></li><li title="Hono"><img src="assets/tech/hono.svg" alt="Hono" width="24" height="24"></li></ul>
-          <a class="link" href="https://www.npmjs.com/package/qwizz">npm <span class="arr" aria-hidden="true">→</span></a>
-          <a class="link" href="https://github.com/BleakBubbles/qwizz">GitHub <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-
-
-  <!-- ============ CONTACT ============ -->
-  <footer class="contact" id="contact">
-    <div class="wrap">
-      <div class="contact-card">
-        <h2 class="say">Say hi<span class="cursor" aria-hidden="true">_</span></h2>
-        <ul class="links">
-          <li><a href="https://github.com/BleakBubbles" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="GitHub:" width="18" height="18">BleakBubbles</a></li>
-          <li><a href="https://www.linkedin.com/in/max-hua/" target="_blank" rel="noopener"><img src="assets/icons/linkedin.svg" alt="LinkedIn:" width="16" height="16">max-hua</a></li>
-          <li><a href="mailto:max.hua@uwaterloo.ca"><img src="assets/icons/mail.svg" alt="Email:" width="18" height="18">max.hua@uwaterloo.ca</a></li>
-          <li><a href="assets/Max-Hua-Resume.pdf" target="_blank" rel="noopener"><img src="assets/icons/file-text.svg" alt="" width="18" height="18">Résumé</a></li>
-        </ul>
-      </div>
-      <p class="fine">© 2026 Max Hua</p>
-    </div>
-  </footer>
-</div>
-
-<!-- Outside #app so it stays usable while frozen (z-index above the overlay). -->
-<button id="freeze" type="button" aria-label="Pixelate the page" title="Pixelate">
-  <span class="fz-glow" aria-hidden="true"></span>
-  <span class="fz-ring" aria-hidden="true"></span>
-  <span class="fz-face">
-    <!-- Pixel icon: drawn by freeze-icon.js. -->
-    <svg class="fz-grid" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"></svg>
-  </span>
-</button>
-<!-- Hand-drawn wobble for the button's border (see .fz-ring). -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="fz-wobble" x="-20%" y="-20%" width="140%" height="140%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7">
-      <animate attributeName="seed" values="7;19;31;43" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
-    </feTurbulence>
-    <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script type="module" src="main.js"></script>
-<script
-  src="https://flooper.app/sdk/flooper.js"
-  data-project-key="pk_6gzrdhs9k22qtprx2eyd1neq"
-  data-api-url="https://flooper.app"
-  defer
-></script>
-</body>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script type="module" src="main.js"></script>
+        <script
+            src="https://flooper.app/sdk/flooper.js"
+            data-project-key="pk_6gzrdhs9k22qtprx2eyd1neq"
+            data-api-url="https://flooper.app"
+            defer
+        ></script>
+    </body>
 </html>
