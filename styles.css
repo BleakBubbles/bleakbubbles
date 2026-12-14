@@ -109,7 +109,7 @@ a { color: inherit; }
 .p-head h3 { margin: 0; }
 .p-logo { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex: none; display: grid; place-items: center; border: 1px solid var(--line-strong); }
 .p-logo img { display: block; }
-.logo-qwizz { background: #000; }
+.logo-qwizz, .logo-discograph { background: #000; }
 .logo-protag, .logo-flooper { border-color: var(--line-strong); }
 .meta { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 4px; font: 500 .8rem/1.4 var(--font-mono); color: var(--faint); }
 .meta li { display: flex; align-items: center; gap: 7px; }
